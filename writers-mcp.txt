@@ -1,0 +1,383 @@
+# MCP Server JSON Configurations for Creative Writing
+
+Here are the specific JSON configuration codes for all the creative writing MCP servers to add to your Claude Desktop, VS Code, or Cursor configuration files:
+
+## Configuration File Locations
+
+**Claude Desktop:**
+- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
+- Windows: `%APPDATA%\Claude\claude_desktop_config.json`
+- Linux: `~/.config/Claude/claude_desktop_config.json`
+
+**VS Code (Cursor IDE):**
+- `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project-level)
+- Alternative: `c:\Users$$username]\AppData\Roaming\Code\User\globalStorage\saoudrizwan.claude-dev\settings\cline_mcp_settings.json`
+
+***
+
+## 1. Writer MCP Server Configuration
+
+**Prerequisites:** Python 3.8+, PostgreSQL database, OpenAI API key
+
+```json
+{
+  "mcpServers": {
+    "writer-mcp": {
+      "command": "python",
+      "args": ["/absolute/path/to/writer-mcp/run_server.py"],
+      "env": {
+        "DATABASE_URL": "postgresql://username:password@localhost:5432/writer_mcp",
+        "OPENAI_API_KEY": "your_openai_api_key_here",
+        "OPENAI_BASE_URL": "https://api.openai.com/v1",
+        "CHAT_MODEL": "gpt-4o-mini",
+        "EMBEDDING_MODEL": "text-embedding-3-small",
+        "APP_NAME": "Writer MCP",
+        "DEBUG_MODE": "true",
+        "VECTOR_DIMENSION": "1536",
+        "DEFAULT_SEARCH_LIMIT": "10",
+        "MAX_SEARCH_LIMIT": "100",
+        "MCP_SERVER_NAME": "writer-mcp",
+        "MCP_SERVER_VERSION": "1.0.0"
+      }
+    }
+  }
+}
+```
+
+**Setup Steps:**
+1. Clone: `git clone <repository-url> && cd writer-mcp`
+2. Create virtual environment: `python -m venv venv && source venv/bin/activate`
+3. Install: `pip install -e .`
+4. Configure: `cp .env.example .env` and edit with your credentials
+5. Initialize database: `python scripts/init_db.py`
+
+***
+
+## 2. UNO MCP (Unified Narrative Operator) Configuration
+
+**Prerequisites:** Node.js v14+, npm v6+
+
+### Via Smithery (Easiest):
+```bash
+npx -y @smithery/cli install @MushroomFleet/uno-mcp --client claude
+```
+
+### Manual Configuration:
+
+```json
+{
+  "mcpServers": {
+    "uno": {
+      "command": "node",
+      "args": ["/absolute/path/to/uno-mcp/dist/index.js"],
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
+```
+
+**Setup Steps:**
+1. Clone: `git clone https://github.com/mushroomfleet/uno-mcp.git && cd uno-mcp`
+2. Install dependencies: `npm install`
+3. Build: `npm run build`
+4. Make executable (Unix/Mac): `chmod +x dist/index.js`
+5. Test: `node test-run.js`
+
+***
+
+## 3. Sequential Story MCP Server Configuration
+
+**Prerequisites:** Python 3.8+, UV package manager
+
+### Using uvx (Recommended):
+
+```json
+{
+  "mcpServers": {
+    "Sequential Story": {
+      "command": "uvx",
+      "args": ["sequential-story"]
+    }
+  }
+}
+```
+
+### With Tool Selection (Advanced):
+
+```json
+{
+  "mcpServers": {
+    "Sequential Story": {
+      "command": "uvx",
+      "args": ["sequential-story"],
+      "env": {
+        "TOOLS": "[\"story\"]"
+      }
+    }
+  }
+}
+```
+
+**Tool Options:**
+- `"TOOLS": "[\"story\"]"` - Only Sequential Story tool
+- `"TOOLS": "[\"thinking\"]"` - Only Sequential Thinking tool
+- `"TOOLS": "[\"story\",\"thinking\"]"` - Both tools enabled
+
+### Manual Installation Configuration:
+
+```json
+{
+  "mcpServers": {
+    "Sequential Story": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/path/to/sequentialStory",
+        "run",
+        "sequential-story"
+      ]
+    }
+  }
+}
+```
+
+**Setup Steps:**
+1. Clone: `git clone https://github.com/dhkts1/sequentialStory && cd sequentialStory`
+2. Install UV: Follow instructions at astral.sh/uv
+3. Create venv: `uv venv && source .venv/bin/activate`
+4. Sync dependencies: `uv sync`
+
+***
+
+## 4. AI Humanizer MCP Server Configuration
+
+**Prerequisites:** Node.js v16+, Claude Desktop
+
+### Via npx (Easiest):
+
+```json
+{
+  "mcpServers": {
+    "ai-humanizer": {
+      "command": "npx",
+      "args": ["-y", "ai-humanizer-mcp-server"]
+    }
+  }
+}
+```
+
+### From Source:
+
+```json
+{
+  "mcpServers": {
+    "ai-humanizer": {
+      "command": "node",
+      "args": ["/absolute/path/to/ai-humanizer-mcp-server/build/index.js"]
+    }
+  }
+}
+```
+
+**Setup Steps (Source Installation):**
+1. Clone: `git clone https://github.com/Text2Go/ai-humanizer-mcp-server.git`
+2. Install dependencies: `npm install`
+3. Build: `npm run build`
+
+***
+
+## 5. ElevenLabs MCP Server Configuration
+
+**Prerequisites:** Python with UV, ElevenLabs API key
+
+### Using uvx (Recommended):
+
+```json
+{
+  "mcpServers": {
+    "ElevenLabs": {
+      "command": "uvx",
+      "args": ["elevenlabs-mcp"],
+      "env": {
+        "ELEVENLABS_API_KEY": "your-api-key-here"
+      }
+    }
+  }
+}
+```
+
+### With Advanced Configuration:
+
+```json
+{
+  "mcpServers": {
+    "elevenlabs": {
+      "command": "uvx",
+      "args": ["elevenlabs-mcp-server"],
+      "env": {
+        "ELEVENLABS_API_KEY": "your-api-key",
+        "ELEVENLABS_VOICE_ID": "your-voice-id",
+        "ELEVENLABS_MODEL_ID": "eleven_flash_v2",
+        "ELEVENLABS_STABILITY": "0.5",
+        "ELEVENLABS_SIMILARITY_BOOST": "0.75",
+        "ELEVENLABS_STYLE": "0.1",
+        "ELEVENLABS_OUTPUT_DIR": "output",
+        "ELEVENLABS_MCP_BASE_PATH": "~/Desktop",
+        "ELEVENLABS_MCP_OUTPUT_MODE": "files"
+      }
+    }
+  }
+}
+```
+
+**Output Mode Options:**
+- `"files"` - Save to disk and return file paths (default)
+- `"resources"` - Return as MCP resources (base64-encoded)
+- `"both"` - Save to disk AND return as resources
+
+### Development Installation:
+
+```json
+{
+  "mcpServers": {
+    "elevenlabs": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/path/to/elevenlabs-mcp-server",
+        "run",
+        "elevenlabs-mcp-server"
+      ],
+      "env": {
+        "ELEVENLABS_API_KEY": "your-api-key"
+      }
+    }
+  }
+}
+```
+
+***
+
+## 6. Script Generator MCP Server Configuration
+
+**Prerequisites:** Python with UV package manager
+
+```json
+{
+  "mcpServers": {
+    "script-generator": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/path/to/script_generator_server",
+        "run",
+        "script-generator-server"
+      ]
+    }
+  }
+}
+```
+
+***
+
+## Complete Multi-Server Configuration Example
+
+Here's how to configure **all creative writing MCP servers together** in one configuration file:
+
+```json
+{
+  "mcpServers": {
+    "uno": {
+      "command": "node",
+      "args": ["/absolute/path/to/uno-mcp/dist/index.js"]
+    },
+    "Sequential Story": {
+      "command": "uvx",
+      "args": ["sequential-story"]
+    },
+    "ai-humanizer": {
+      "command": "npx",
+      "args": ["-y", "ai-humanizer-mcp-server"]
+    },
+    "ElevenLabs": {
+      "command": "uvx",
+      "args": ["elevenlabs-mcp"],
+      "env": {
+        "ELEVENLABS_API_KEY": "your-api-key-here",
+        "ELEVENLABS_MCP_OUTPUT_MODE": "files"
+      }
+    },
+    "writer-mcp": {
+      "command": "python",
+      "args": ["/absolute/path/to/writer-mcp/run_server.py"],
+      "env": {
+        "DATABASE_URL": "postgresql://username:password@localhost:5432/writer_mcp",
+        "OPENAI_API_KEY": "your_openai_api_key_here",
+        "CHAT_MODEL": "gpt-4o-mini",
+        "EMBEDDING_MODEL": "text-embedding-3-small"
+      }
+    }
+  }
+}
+```
+
+## Important Notes
+
+**For Windows Users:**
+- Use absolute paths with backslashes or forward slashes: `C:\\Users\\YourName\\path\\to\\server` or `C:/Users/YourName/path/to/server`
+- Enable "Developer Mode" in Claude Desktop (Help → Enable Developer Mode)
+- For uvx path issues, run `which uvx` (Git Bash) or `where uvx` (Command Prompt) to get the absolute path
+
+**Testing Your Configuration:**
+1. Save the configuration file
+2. Restart Claude Desktop/VS Code/Cursor completely
+3. Check for the MCP hammer icon (🔨) in Claude Desktop
+4. Try a simple command like "What MCP tools do you have available?"
+
+**Debugging:**
+- Claude Desktop logs: `~/Library/Logs/Claude/` (Mac) or `%APPDATA%\Claude\logs\` (Windows)
+- Use MCP Inspector for development: `npx @modelcontextprotocol/inspector <command>`
+- Ensure all paths are absolute, not relative
+
+These configurations will enable your AI assistant to access powerful creative writing capabilities including character management, narrative enhancement, text humanization, audio generation, and structured storytelling workflows.
+
+[1](https://arxiv.org/abs/2508.03095)
+[2](https://arxiv.org/abs/2506.23474)
+[3](https://arxiv.org/html/2407.09774)
+[4](http://arxiv.org/pdf/2406.05690.pdf)
+[5](https://arxiv.org/html/2410.06244)
+[6](http://arxiv.org/pdf/2010.00724.pdf)
+[7](https://arxiv.org/pdf/2212.08718.pdf)
+[8](https://zenodo.org/record/3387092/files/main.pdf)
+[9](http://arxiv.org/pdf/2312.03725.pdf)
+[10](http://arxiv.org/pdf/2209.13643.pdf)
+[11](https://arxiv.org/pdf/2109.09819.pdf)
+[12](https://arxiv.org/pdf/1403.7265.pdf)
+[13](https://aclanthology.org/2023.emnlp-main.151.pdf)
+[14](https://arxiv.org/pdf/2501.00539.pdf)
+[15](http://arxiv.org/pdf/1902.06288.pdf)
+[16](https://www.aclweb.org/anthology/W18-1505.pdf)
+[17](https://arxiv.org/pdf/2310.08247.pdf)
+[18](https://arxiv.org/pdf/2112.00364.pdf)
+[19](https://github.com/dhkts1/sequentialStory)
+[20](https://playbooks.com/mcp/dhkts1-sequential-story)
+[21](https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp/set-up-the-github-mcp-server)
+[22](https://skywork.ai/skypage/en/MCP-Server-A-Deep-Dive-into-github-mcp-server-and-Its-Impact-on-AI-Engineering/1972215378991828992)
+[23](https://github.blog/changelog/2025-10-14-github-mcp-server-now-supports-github-projects-and-more/)
+[24](https://github.com/GongRzhe/MCP-Server-Creator)
+[25](https://glama.ai/mcp/servers/@dhkts1/sequentialStory/blob/main/src/utils/settings.py)
+[26](https://www.docker.com/blog/mcp-horror-stories-github-prompt-injection/)
+[27](https://www.pulsemcp.com/servers/script-generator)
+[28](https://lobechat.com/discover/mcp/dhkts1-sequentialstory?hl=de-DE)
+[29](https://github.com/FradSer/mcp-server-mas-sequential-thinking)
+[30](https://github.com/punkpeye/awesome-mcp-servers)
+[31](https://mcpmarket.com/server/sequential-story)
+[32](https://github.blog/ai-and-ml/generative-ai/a-practical-guide-on-how-to-use-the-github-mcp-server/)
+[33](https://mcpservers.org/servers/Pratik-Kumar-Cse/script-generation-mcp)
+[34](https://chat.evanth.io/discover/mcp/dhkts1-sequentialstory?activeTab=schema)
+[35](https://www.reddit.com/r/ClaudeAI/comments/1jf4hnt/setting_up_mcp_servers_in_claude_code_a_tech/)
+[36](https://playbooks.com/mcp/script-generator)
+[37](https://langdb.ai/app/mcp-servers/sequential-story-mcp-server-5efdfcab-2a98-47a5-8c39-54fcb8766791)
+[38](https://github.com/arben-adm/mcp-sequential-thinking)
+[39](https://github.com/github/github-mcp-server)
