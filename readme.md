@@ -1,70 +1,16 @@
-# STORY-BOOK
+# React + Vite
 
-Version: 0.1.0
-Last Updated: 2025-10-02
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Overview
+Currently, two official plugins are available:
 
-This repository contains story projects and assets for multiple storylines. The README files across the codebase have been standardized to include an ASCII folder structure snapshot and a short status. The `3-prototypes` folder is intentionally ignored for README updates per project direction.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-ASCII folder structure (snapshot)
+## React Compiler
 
-```
-/
-├── readme.md
-├── 1-SPY/
-│   ├── 1-story/
-│   │   ├── spy-story.json
-│   │   ├── planning/
-│   │   │   ├── character.md
-│   │   │   ├── context.txt
-│   │   │   ├── steps.md
-│   │   │   ├── timeline.md
-│   │   │   └── wb-notes.md
-│   │   ├── screenplay/
-│   │   │   ├── scene-prompts
-│   │   │   ├── scrceenplay-sequence.txt
-│   │   │   └── screenplay.md
-│   │   └── 2-visual-assets/
-│   │       ├── README.md
-│   │       ├── audio/
-│   │       │   ├── ambient/
-│   │       │   │   └── README.md
-│   │       │   ├── sfx/
-│   │       │   │   └── README.md
-│   │       │   └── voice/
-│   │       │       └── README.md
-│   │       ├── images/
-│   │       │   └── backgrounds/
-│   │       │       ├── c6138875-a9c0-4dab-a7f1-66a261c7671e.png
-│   │       │       └── e5e860df-ec8c-4f00-bd55-e089ac3cabee.jpg
-│   │       └── video/
-│   │           └── README.md
-│   ├── 3-prototypes/ [IGNORED FOR README UPDATES]
-│   └── web/
-│       ├── astro.config.mjs
-│       ├── package.json
-│       ├── postcss.config.cjs
-│       ├── tailwind.config.cjs
-│       ├── tsconfig.json
-│       └── src/
-│           ├── components/
-│           ├── data/
-│           ├── layouts/
-│           ├── pages/
-│           └── styles/
-└── 2-CIVIL/
-    ├── AGENTS.md
-    ├── GVD.md
-    └── README.md
-```
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-Status summary
+## Expanding the ESLint configuration
 
-- 1-SPY: Active — story and web work in progress, assets present. Prototypes folder left unchanged in this update.
-- 2-CIVIL: Active — planning and reference files present; work in progress.
-
-Notes
-
-- README files under `1-SPY/3-prototypes` were not modified per request. Those prototype READMEs remain as-is.
-- If you want a different version identifier per folder, tell me the convention and I'll apply it.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
