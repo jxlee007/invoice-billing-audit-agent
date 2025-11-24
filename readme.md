@@ -16,4 +16,4 @@ Together, they navigate the **Upstack** (AI-curated prosperity) and **Downstack*
     - React Router
     
 ## Author
-    - [JXLEE](https://jxlee007.github.io/)
+ [JXLEE](https://jxlee007.github.io/)
