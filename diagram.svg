@@ -1,0 +1,89 @@
+<svg class="dark " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 964.4 248" width="964.4" height="248" id="mbad274__root" data-diagram-type="ascii">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-note .m-label{fill:var(--m-note-text)}.mercat .t-label{font-size:13px;font-weight:500}</style>
+  <style data-mercat-style="theme-light">#mbad274__root{--m-text:#1f1f1f;--m-line:#545454;--m-note-text:#1f1f1f}</style>
+  <style data-mercat-style="theme-dark">#mbad274__root.dark{--m-text:#e3e3e3;--m-line:#bfbfbf;--m-note-text:#e3e3e3}</style>
+  <style data-mercat-style="type">#mbad274__root .arrow-line,#mbad274__root .bus-line{fill:none;stroke:var(--m-line);stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round}#mbad274__root .annotation-text{fill:var(--m-text);font-size:13px;font-weight:500;white-space:pre}</style>
+  <style data-mercat-style="diagram">#mbad274__root text{font-family:Google Sans Mono, Roboto Mono, monospace}</style>
+  <g class="mercat mercat-ascii">
+    <defs>
+      <marker id="mbad274__mk-arrow" refX="9.45" refY="3.4" markerWidth="10.8" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 0 L 10.8 3.4 L 0 6.8 Z" class="m-marker" fill="var(--m-line)" stroke="none"/>
+      </marker>
+    </defs>
+    <g class="m-edge" id="mbad274__edge__pt__a1__0" data-role="connector">
+      <line x1="36.25" y1="47" x2="56.15" y2="47" class="m-path arrow-line" marker-end="url(#mbad274__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="mbad274__edge__pt__a2__0" data-role="connector">
+      <line x1="87.25" y1="69" x2="107.15" y2="69" class="m-path arrow-line" marker-end="url(#mbad274__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="mbad274__edge__pt__a3__0" data-role="connector">
+      <line x1="138.25" y1="91" x2="158.15" y2="91" class="m-path arrow-line" marker-end="url(#mbad274__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="mbad274__edge__pt__a4__0" data-role="connector">
+      <line x1="138.25" y1="113" x2="158.15" y2="113" class="m-path arrow-line" marker-end="url(#mbad274__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="mbad274__edge__pt__a5__0" data-role="connector">
+      <line x1="138.25" y1="135" x2="158.15" y2="135" class="m-path arrow-line" marker-end="url(#mbad274__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="mbad274__edge__a5__a6__0" data-role="connector">
+      <line x1="559" y1="135" x2="574.65" y2="135" class="m-path arrow-line" marker-end="url(#mbad274__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="mbad274__edge__pt__a7__0" data-role="connector">
+      <line x1="189.25" y1="157" x2="209.15" y2="157" class="m-path arrow-line" marker-end="url(#mbad274__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="mbad274__edge__a7__a8__0" data-role="connector">
+      <line x1="822.5" y1="157" x2="838.15" y2="157" class="m-path arrow-line" marker-end="url(#mbad274__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="mbad274__edge__pt__a9__0" data-role="connector">
+      <line x1="189.25" y1="179" x2="209.15" y2="179" class="m-path arrow-line" marker-end="url(#mbad274__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="mbad274__edge__pt__a10__0" data-role="connector">
+      <line x1="189.25" y1="201" x2="209.15" y2="201" class="m-path arrow-line" marker-end="url(#mbad274__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="mbad274__edge__pt__a11__0" data-role="connector">
+      <line x1="189.25" y1="223" x2="209.15" y2="223" class="m-path arrow-line" marker-end="url(#mbad274__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="mbad274__edge__pt__pt__0" data-role="connector">
+      <line x1="138.25" y1="91" x2="138.25" y2="135" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="mbad274__edge__pt__pt__1" data-role="connector">
+      <line x1="189.25" y1="157" x2="189.25" y2="223" class="m-path bus-line"/>
+    </g>
+    <g class="m-node m-note" id="mbad274__note__a0" data-role="annotation">
+      <text x="15" y="25" class="m-label t-label annotation-text" text-anchor="start">React UI (InvoicesPage.jsx)</text>
+    </g>
+    <g class="m-node m-note" id="mbad274__note__a1" data-role="annotation">
+      <text x="66" y="47" class="m-label t-label annotation-text" text-anchor="start">api.js attaches in-memory JWT Bearer token &amp; sends POST /api/invoices</text>
+    </g>
+    <g class="m-node m-note" id="mbad274__note__a2" data-role="annotation">
+      <text x="117" y="69" class="m-label t-label annotation-text" text-anchor="start">FastAPI Router (routes/invoices.py)</text>
+    </g>
+    <g class="m-node m-note" id="mbad274__note__a3" data-role="annotation">
+      <text x="168" y="91" class="m-label t-label annotation-text" text-anchor="start">Auth Guard: require_roles("admin", "staff") checks JWT role</text>
+    </g>
+    <g class="m-node m-note" id="mbad274__note__a4" data-role="annotation">
+      <text x="168" y="113" class="m-label t-label annotation-text" text-anchor="start">Pydantic Schema (schemas/invoice.py): validates types &amp; fields (422 if bad)</text>
+    </g>
+    <g class="m-node m-note" id="mbad274__note__a5" data-role="annotation">
+      <text x="168" y="135" class="m-label t-label annotation-text" text-anchor="start">Business Service (services/invoice_service.py</text>
+    </g>
+    <g class="m-node m-note" id="mbad274__note__a6" data-role="annotation">
+      <text x="584.5" y="135" class="m-label t-label annotation-text" text-anchor="start">generate_invoice)</text>
+    </g>
+    <g class="m-node m-note" id="mbad274__note__a7" data-role="annotation">
+      <text x="219" y="157" class="m-label t-label annotation-text" text-anchor="start">1. Double-billing check: queries (subscription_id, billing_period_key)</text>
+    </g>
+    <g class="m-node m-note" id="mbad274__note__a8" data-role="annotation">
+      <text x="848" y="157" class="m-label t-label annotation-text" text-anchor="start">409 if exists</text>
+    </g>
+    <g class="m-node m-note" id="mbad274__note__a9" data-role="annotation">
+      <text x="219" y="179" class="m-label t-label annotation-text" text-anchor="start">2. Concurrency lock: SELECT ... FOR UPDATE locks discount_rules row</text>
+    </g>
+    <g class="m-node m-note" id="mbad274__note__a10" data-role="annotation">
+      <text x="219" y="201" class="m-label t-label annotation-text" text-anchor="start">3. Snapshot math: computes net, discount, GST tax with Decimal ROUND_HALF_UP</text>
+    </g>
+    <g class="m-node m-note" id="mbad274__note__a11" data-role="annotation">
+      <text x="219" y="223" class="m-label t-label annotation-text" text-anchor="start">4. PostgreSQL Commit: writes to `invoices` &amp; `invoice_lines` tables</text>
+    </g>
+  </g>
+</svg>
