@@ -1,0 +1,10 @@
+React UI (InvoicesPage.jsx)
+  └─► api.js attaches in-memory JWT Bearer token & sends POST /api/invoices
+        └─► FastAPI Router (routes/invoices.py)
+              ├─► Auth Guard: require_roles("admin", "staff") checks JWT role
+              ├─► Pydantic Schema (schemas/invoice.py): validates types & fields (422 if bad)
+              └─► Business Service (services/invoice_service.py -> generate_invoice)
+                    ├─► 1. Double-billing check: queries (subscription_id, billing_period_key) -> 409 if exists
+                    ├─► 2. Concurrency lock: SELECT ... FOR UPDATE locks discount_rules row
+                    ├─► 3. Snapshot math: computes net, discount, GST tax with Decimal ROUND_HALF_UP
+                    └─► 4. PostgreSQL Commit: writes to `invoices` & `invoice_lines` tables
